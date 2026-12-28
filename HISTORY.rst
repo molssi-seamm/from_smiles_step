@@ -1,6 +1,10 @@
 =======
 History
 =======
+2026.12.28 -- Bugfix: The SMILES input was too short and did not expand with the window
+    * The input field in the dialog is now wider, and it and the other fields expand
+      and shrink with the window. Thanks to littleghoul for the fix!
+
 2025.5.14 -- Bugfix: Add references for RDKit
     * Added citations when using RDKit instead of OpenBabel
       
