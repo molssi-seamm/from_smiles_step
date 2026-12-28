@@ -33,10 +33,13 @@ class TkFromSMILES(seamm.TkNode):
         """Create a dialog for editing the SMILES string"""
         frame = super().create_dialog("Edit SMILES Step")
 
+        frame.columnconfigure(0, weight=1)
+
         # Create the widgets and grid them in
         P = self.node.parameters
         for key in P:
-            self[key] = P[key].widget(frame)
+            options = {"width": 50} if key == "smiles string" else {}
+            self[key] = P[key].widget(frame, **options)
 
         widgets = []
         row = 0
@@ -48,7 +51,7 @@ class TkFromSMILES(seamm.TkNode):
             "system name",
             "configuration name",
         ):
-            self[item].grid(row=row, column=0, columnspan=2, sticky=tk.EW)
+            self[item].grid(row=row, column=0, sticky=tk.EW)
             widgets.append(self[item])
             row += 1
 
